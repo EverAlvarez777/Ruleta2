@@ -45,12 +45,17 @@ public class CRuleta implements ActionListener{
      int numero = (int) vistaruleta.getSpinnerNumeroApostado().getValue();
      try{
      double montoApostar = Double.parseDouble(vistaruleta.getTxtMontoApostado().getText());
+     if(montoApostar>0){
+         
      
      if(cuenta.getSaldo()>=montoApostar){
          jugar(numero, cuenta, montoApostar);
      
      }else {
          JOptionPane.showMessageDialog(vistaruleta,"¡Salso Insuficiente!");
+     }
+     }else{
+        JOptionPane.showMessageDialog(vistaruleta, "Valor de apuesta Invalido"); 
      }
      }catch(Exception e){
          JOptionPane.showMessageDialog(vistaruleta, "Valor de apuesta Invalido");
